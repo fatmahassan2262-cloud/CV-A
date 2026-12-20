@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>السيرة الذاتية | أشرف رمضان</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --black: #171717;
+  --gold: #c4a05b;
+  --gold-light: #e8cd91;
+  --paper: #ffffff;
+  --side: #f5f2eb;
+  --text: #292929;
+  --muted: #626262;
+}
+
+body {
+  margin: 0;
+  background: #e8e6e1;
+  color: var(--text);
+  font-family: Tahoma, Arial, sans-serif;
+  line-height: 1.8;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 16px;
+}
+
+button {
+  font: inherit;
+  font-size: 15px;
+  font-weight: bold;
+  padding: 8px 18px;
+  border: 1px solid var(--gold);
+  border-radius: 8px;
+  background: var(--black);
+  color: var(--gold-light);
+  cursor: pointer;
+}
+
+button.active {
+  background: var(--gold-light);
+  color: var(--black);
+}
+
+.cv {
+  max-width: 210mm;
+  margin: 0 auto 24px;
+  background: var(--paper);
+  box-shadow: 0 8px 30px #0002;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 28px;
+  background: var(--black);
+  color: white;
+  border-bottom: 5px solid var(--gold);
+}
+
+.portrait {
+  width: 120px;
+  height: 145px;
+  flex-shrink: 0;
+  object-fit: cover;
+  object-position: center top;
+  border: 2px solid var(--gold);
+  border-radius: 10px;
+}
+
+h1, h2, h3, p {
+  margin: 0;
+}
+
+h1 {
+  font-size: 32px;
+  line-height: 1.4;
+  margin-bottom: 6px;
+}
+
+.job {
+  color: var(--gold-light);
+  font-size: 19px;
+  line-height: 1.5;
+}
+
+.years {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 3px 12px;
+  border: 1px solid var(--gold);
+  border-radius: 20px;
+  color: var(--gold-light);
+  font-size: 14px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 32% 68%;
+}
+
+.sidebar {
+  background: var(--side);
+  padding: 24px 18px;
+  border-inline-end: 1px solid #e0d8c8;
+}
+
+.main {
+  padding: 24px 26px;
+}
+
+section {
+  margin-bottom: 24px;
+  break-inside: avoid;
+}
+
+section:last-child {
+  margin-bottom: 0;
+}
+
+h2 {
+  font-size: 19px;
+  line-height: 1.5;
+  padding-bottom: 7px;
+  margin-bottom: 12px;
+  border-bottom: 2px solid var(--gold);
+  color: var(--black);
+}
+
+h3 {
+  font-size: 16px;
+  color: var(--black);
+}
+
+p {
+  margin-bottom: 8px;
+}
+
+.contact-label {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.contact-item {
+  margin-bottom: 12px;
+  overflow-wrap: anywhere;
+}
+
+.contact-item a {
+  color: var(--black);
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.skills {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.skills li {
+  padding: 7px 0;
+  border-bottom: 1px solid #ded7c9;
+  font-size: 14px;
+}
+
+.tasks {
+  margin: 0;
+  padding-inline-start: 20px;
+}
+
+.tasks li {
+  margin-bottom: 7px;
+}
+
+.project {
+  padding: 10px 14px;
+  margin-bottom: 10px;
+  border-inline-start: 3px solid var(--gold);
+  background: #f7f5f0;
+}
+
+.project p {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.footer {
+  height: 6px;
+  background: var(--black);
+}
+
+@media screen and (max-width: 650px) {
+  .cv {
+    margin: 0 8px 16px;
+  }
+
+  .header {
+    padding: 18px;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .portrait {
+    width: 90px;
+    height: 110px;
+  }
+
+  h1 {
+    font-size: 24px;
+  }
+
+  .job {
+    font-size: 16px;
+  }
+
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar, .main {
+    padding: 18px;
+  }
+}
+
+@page {
+  size: A4;
+  margin: 8mm;
+}
+
+@media print {
+  body {
+    background: white;
+    font-size: 11pt;
+    line-height: 1.55;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .toolbar {
+    display: none;
+  }
+
+  .cv {
+    max-width: none;
+    margin: 0;
+    box-shadow: none;
+  }
+
+  .header {
+    padding: 18px;
+  }
+
+  .portrait {
+    width: 90px;
+    height: 110px;
+  }
+
+  h1 {
+    font-size: 25px;
+  }
+
+  .layout {
+    grid-template-columns: 32% 68%;
+  }
+
+  .sidebar, .main {
+    padding: 16px;
+  }
+
+  section {
+    margin-bottom: 16px;
+  }
+
+  h2 {
+    font-size: 16px;
+    margin-bottom: 8px;
+  }
+
+  .project {
+    padding: 6px 10px;
+    margin-bottom: 6px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="toolbar">
+  <button id="arBtn" onclick="setLang('ar')">العربية</button>
+  <button id="enBtn" onclick="setLang('en')">English</button>
+  <button onclick="window.print()" id="printBtn"></button>
+</nav>
+
+<article class="cv">
+
+  <header class="header">
+    <img class="portrait" src="ashraf.png" alt="Ashraf Ramadan">
+
+    <div>
+      <h1 id="name"></h1>
+      <p class="job" id="job"></p>
+      <span class="years" id="years"></span>
+    </div>
+  </header>
+
+  <div class="layout">
+
+    <aside class="sidebar">
+
+      <section>
+        <h2 id="contactTitle"></h2>
+
+        <div class="contact-item">
+          <span class="contact-label" id="phoneLabel"></span>
+          <a href="tel:+201010185516" dir="ltr">
+            01010185516
+          </a>
+        </div>
+
+        <div class="contact-item">
+          <span class="contact-label" id="locationLabel"></span>
+          <span id="location"></span>
+        </div>
+      </section>
+
+      <section>
+        <h2 id="educationTitle"></h2>
+        <p id="education"></p>
+      </section>
+
+      <section>
+        <h2 id="skillsTitle"></h2>
+        <ul class="skills" id="skills"></ul>
+      </section>
+
+    </aside>
+
+    <main class="main">
+
+      <section>
+        <h2 id="profileTitle"></h2>
+        <p id="profile"></p>
+      </section>
+
+      <section>
+        <h2 id="experienceTitle"></h2>
+        <h3 id="position"></h3>
+        <ul class="tasks" id="tasks"></ul>
+      </section>
+
+      <section>
+        <h2 id="projectsTitle"></h2>
+        <div id="projects"></div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <footer class="footer"></footer>
+
+</article>
+
+<script>
+const data = {
+  ar: {
+    name: "أشرف رمضان إبراهيم السيد",
+    job: "فني كهرباء تأسيس وتركيبات وصيانة",
+    years: "خبرة ميدانية 20 عامًا",
+    printBtn: "طباعة / PDF",
+
+    contactTitle: "بيانات التواصل",
+    phoneLabel: "رقم الهاتف",
+    locationLabel: "محل الإقامة",
+    location: "أجا، الدقهلية، مصر",
+
+    educationTitle: "المؤهل الدراسي",
+    education: "دبلوم صناعي",
+
+    skillsTitle: "المهارات الفنية",
+    skills: [
+      "تأسيس كهرباء المباني",
+      "تركيب لوحات التوزيع",
+      "سحب الكابلات",
+      "تركيب وحدات الإنارة",
+      "تركيب المفاتيح والمقابس",
+      "الصيانة وتشخيص الأعطال"
+    ],
+
+    profileTitle: "الملخص المهني",
+    profile:
+      "فني كهرباء بخبرة ميدانية تمتد إلى 20 عامًا في أعمال التأسيس والتركيب والصيانة الكهربائية. تشمل خبرته المباني والمشروعات التجارية والمنشآت الصناعية، مع إلمام بأعمال لوحات التوزيع والكابلات والإنارة.",
+
+    experienceTitle: "الخبرة العملية",
+    position: "فني كهرباء",
+    tasks: [
+      "تنفيذ أعمال التأسيس والتمديدات الكهربائية بالمباني.",
+      "تركيب وتوصيل لوحات التوزيع الكهربائية.",
+      "سحب الكابلات وتركيب وحدات الإنارة والمفاتيح والمقابس.",
+      "تنفيذ أعمال الصيانة وتشخيص الأعطال الكهربائية."
+    ],
+
+    projectsTitle: "جهات ومشروعات سابقة",
+    projects: [
+      {
+        name: "مول المنصورة الجديد",
+        detail: "تأسيس وتركيب الكهرباء خلال مرحلة الإنشاءات."
+      },
+      { name: "مصانع الغزل والنسيج" },
+      { name: "مكاتب البريد" },
+      { name: "المتحدة للصيادلة" }
+    ]
+  },
+
+  en: {
+    name: "Ashraf Ramadan Ibrahim El-Sayed",
+    job: "Electrical Installation & Maintenance Technician",
+    years: "20 Years of Experience",
+    printBtn: "Print / PDF",
+
+    contactTitle: "Contact",
+    phoneLabel: "Phone",
+    locationLabel: "Location",
+    location: "Aga, Dakahlia, Egypt",
+
+    educationTitle: "Education",
+    education: "Industrial Technical Diploma",
+
+    skillsTitle: "Technical Skills",
+    skills: [
+      "Building electrical installation",
+      "Distribution panel installation",
+      "Cable pulling",
+      "Lighting installation",
+      "Switches and sockets",
+      "Maintenance and fault diagnosis"
+    ],
+
+    profileTitle: "Professional Summary",
+    profile:
+      "Electrical technician with 20 years of hands-on experience in electrical installation and maintenance. Background includes building, commercial and industrial projects, with experience in distribution panels, cabling and lighting.",
+
+    experienceTitle: "Work Experience",
+    position: "Electrical Technician",
+    tasks: [
+      "Electrical installation and wiring in buildings.",
+      "Installation and connection of distribution panels.",
+      "Cable pulling and installation of lighting, switches and sockets.",
+      "Electrical maintenance and fault diagnosis."
+    ],
+
+    projectsTitle: "Previous Employers & Projects",
+    projects: [
+      {
+        name: "New Mansoura Mall",
+        detail: "Electrical installation during the construction phase."
+      },
+      { name: "Textile Factories" },
+      { name: "Post Offices" },
+      { name: "United Company of Pharmacists" }
+    ]
+  }
+};
+
+function setLang(lang) {
+  const d = data[lang];
+
+  document.documentElement.lang = lang;
+  document.documentElement.dir =
+    lang === "ar" ? "rtl" : "ltr";
+
+  const fields = [
+    "name", "job", "years", "printBtn",
+    "contactTitle", "phoneLabel",
+    "locationLabel", "location",
+    "educationTitle", "education",
+    "skillsTitle", "profileTitle", "profile",
+    "experienceTitle", "position", "projectsTitle"
+  ];
+
+  fields.forEach(key => {
+    document.getElementById(key).textContent = d[key];
+  });
+
+  fillList("skills", d.skills);
+  fillList("tasks", d.tasks);
+
+  const container = document.getElementById("projects");
+  container.replaceChildren();
+
+  d.projects.forEach(project => {
+    const box = document.createElement("div");
+    box.className = "project";
+
+    const title = document.createElement("h3");
+    title.textContent = project.name;
+    box.appendChild(title);
+
+    if (project.detail) {
+      const detail = document.createElement("p");
+      detail.textContent = project.detail;
+      box.appendChild(detail);
+    }
+
+    container.appendChild(box);
+  });
+
+  document.getElementById("arBtn")
+    .classList.toggle("active", lang === "ar");
+
+  document.getElementById("enBtn")
+    .classList.toggle("active", lang === "en");
+}
+
+function fillList(id, items) {
+  const list = document.getElementById(id);
+  list.replaceChildren();
+
+  items.forEach(item => {
+    const li = document.createElement("li");
+    li.textContent = item;
+    list.appendChild(li);
+  });
+}
+
+setLang("ar");
+</script>
+
+</body>
+</html>
